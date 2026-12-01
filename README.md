@@ -16,6 +16,7 @@ Os dados de cada série (resumo, temporadas, nota, criadores) vêm ao vivo do TM
   tudo vindo do TMDB
 - Busca pelo nome da série, que funciona com ou sem acento ("invencivel" encontra "Invencível")
 - Filtro por gênero, que pode ser combinado com a busca e fica salvo no endereço da página
+- Tema claro e escuro, que começa igual ao do seu sistema e lembra a sua escolha
 - Telas de carregando, de erro e de "página não encontrada"
 - Layout responsivo, do celular ao desktop
 
@@ -58,6 +59,9 @@ A primeira versão está guardada na pasta [`legacy/`](legacy/), e o CSS dela co
   carregando e de erro.
 - **Proteger a chave da API:** o token do TMDB não vai para o navegador. No meu computador, o Vite repassa o
   pedido; no ar, quem repassa é uma função da Vercel (`api/tmdb.ts`), que só aceita os caminhos que o site usa.
+- **Context API:** o tema mora num contexto (`TemaProvider`) e qualquer componente lê com o hook `useTema`,
+  sem precisar passar o tema de componente em componente. O CSS só troca o valor das variáveis de cor quando o
+  `<html>` ganha `data-tema="claro"`.
 - **Testes:** escrevi meus primeiros testes com Vitest, para as funções que formatam os dados e para a busca
   sem acento.
 - **TypeScript como rede de segurança:** ele avisou na hora quando eu usei um campo que não existia. Mas ele
