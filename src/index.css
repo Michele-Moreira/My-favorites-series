@@ -13,6 +13,25 @@
     --cor-borda: #e1e1e6;
     --cor-texto-suave: #a8a8b3;
     --cor-sombra: rgba(0, 0, 0, 0.6);
+    --cor-sombra-capa: rgba(0, 0, 0, 0.8);
+    --cor-brilho-capa: rgba(255, 255, 255, 0.7);
+    --cor-sobre-destaque: #e1e1e6;
+    --cor-hover-cabecalho: #16161a;
+    --opacidade-fundo-ficha: 1;
+}
+
+/* ========== TEMA CLARO ========== */
+/* Só troca o valor das variáveis: todo o resto do CSS continua igual */
+:root[data-tema="claro"] {
+    --cor-fundo: #f4f4f7;
+    --cor-texto: #1c1c22;
+    --cor-borda: #1c1c22;
+    --cor-texto-suave: #55556a;
+    --cor-sombra: rgba(0, 0, 0, 0.25);
+    --cor-sombra-capa: rgba(0, 0, 0, 0.3);
+    --cor-brilho-capa: rgba(130, 52, 233, 0.6);
+    --cor-sobre-destaque: #ffffff;
+    --opacidade-fundo-ficha: 0.2;
 }
 
 a{
@@ -22,6 +41,7 @@ a{
 body {
     height: 100vh;
     background: var(--cor-fundo);
+    transition: background-color 0.3s ease;
     background-size: cover;
     background-position: center;
     font-size: 2rem;
@@ -34,7 +54,7 @@ header {
     justify-content: space-between;
     align-items: center;
     background: var(--cor-destaque);
-    color: var(--cor-texto);
+    color: var(--cor-sobre-destaque);
     height: 14vh;
     font-size: 1.5rem;
     padding: 0 30px;
@@ -50,7 +70,7 @@ header {
 }
 
 .texto-negrito:hover {
-    color: var(--cor-fundo);
+    color: var(--cor-hover-cabecalho);
 }
 
 /* ========== MENU DIREITA ========== */
@@ -58,7 +78,32 @@ header {
     float: right;
     gap: 20px;
     font-size: 1.3rem;
-    color: var(--cor-texto)
+    color: var(--cor-sobre-destaque);
+}
+
+/* ========== BOTÃO DE TEMA ========== */
+.botao-tema {
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: bold;
+    color: inherit;
+    background: transparent;
+    border: 2px solid currentColor;
+    border-radius: 999px;
+    padding: 8px 18px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.botao-tema:hover {
+    background: var(--cor-sobre-destaque);
+    color: var(--cor-destaque);
+    transform: scale(1.05);
+}
+
+.botao-tema:focus-visible {
+    outline: 2px solid var(--cor-sobre-destaque);
+    outline-offset: 4px;
 }
 
 .menu-direita .active {
@@ -75,7 +120,7 @@ header {
 }
 
 .imagem_preview {
-    box-shadow: 0px 20px 24px 0px rgba(0, 0, 0, 0.80);
+    box-shadow: 0px 20px 24px 0px var(--cor-sombra-capa);
     border: 2px solid transparent;
     border-radius: 13px;
     transition: transform 0.5s ease, border 0.4s ease, box-shadow 0.3s ease;
@@ -88,7 +133,7 @@ header {
 .imagem_preview:hover {
     border: 3px solid var(--cor-borda);
     transform: scale(1.1);
-    box-shadow: 0 0 15px rgba(255, 255, 255, 0.7);
+    box-shadow: 0 0 15px var(--cor-brilho-capa);
 }
 
 @media (max-width: 768px) {
@@ -215,7 +260,7 @@ header {
     .filtros option:hover,
     .filtros option:checked {
         background: var(--cor-destaque);
-        color: var(--cor-texto);
+        color: var(--cor-sobre-destaque);
     }
 
     .filtros option::checkmark {
@@ -246,6 +291,7 @@ header {
     height: 100%;
     object-fit: cover;
     filter: blur(30px) brightness(0.3);
+    opacity: var(--opacidade-fundo-ficha);
     transform: scale(1.2);
 }
 
@@ -290,6 +336,7 @@ header {
 .ficha-voltar:hover {
     background: var(--cor-destaque);
     border-color: var(--cor-destaque);
+    color: var(--cor-sobre-destaque);
     transform: scale(1.05);
 }
 
@@ -324,6 +371,7 @@ header {
     padding: 6px 14px;
     border-radius: 999px;
     background: var(--cor-destaque);
+    color: var(--cor-sobre-destaque);
 }
 
 .ficha-sinopse {
