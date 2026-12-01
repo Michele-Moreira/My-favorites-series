@@ -1,10 +1,7 @@
 import { Link } from 'react-router'
-import { useTema } from '../hooks/useTema'
+import BotaoTema from './BotaoTema'
 
 function Header() {
-  const { tema, alternarTema } = useTema()
-  const proximo = tema === 'escuro' ? 'claro' : 'escuro'
-
   return (
     <header>
       <div className="texto-negrito">
@@ -12,14 +9,7 @@ function Header() {
       </div>
 
       <div className="menu-direita">
-        <button
-          type="button"
-          className="botao-tema"
-          onClick={alternarTema}
-          aria-label={`Mudar para o tema ${proximo}`}
-        >
-          {tema === 'escuro' ? '☀️ CLARO' : '🌙 ESCURO'}
-        </button>
+        <BotaoTema />
       </div>
     </header>
   )

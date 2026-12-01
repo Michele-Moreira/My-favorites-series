@@ -18,6 +18,9 @@
     --cor-sobre-destaque: #e1e1e6;
     --cor-hover-cabecalho: #16161a;
     --opacidade-fundo-ficha: 1;
+    --cor-fundo-botao-tema: rgba(255, 255, 255, 0.12);
+    --cor-fundo-botao-tema-hover: rgba(255, 255, 255, 0.22);
+    --cor-borda-botao-tema: rgba(255, 255, 255, 0.35);
 }
 
 /* ========== TEMA CLARO ========== */
@@ -82,28 +85,70 @@ header {
 }
 
 /* ========== BOTÃO DE TEMA ========== */
+/* Botão redondo só com ícone: no escuro aparece o sol (vai pro claro), no claro aparece a lua */
 .botao-tema {
-    font-family: inherit;
-    font-size: 1rem;
-    font-weight: bold;
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
     color: inherit;
-    background: transparent;
-    border: 2px solid currentColor;
-    border-radius: 999px;
-    padding: 8px 18px;
+    background: var(--cor-fundo-botao-tema);
+    border: 1px solid var(--cor-borda-botao-tema);
+    border-radius: 50%;
     cursor: pointer;
-    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+    overflow: hidden;
+    transition: background-color 0.3s ease, transform 0.3s ease;
 }
 
 .botao-tema:hover {
-    background: var(--cor-sobre-destaque);
-    color: var(--cor-destaque);
-    transform: scale(1.05);
+    background: var(--cor-fundo-botao-tema-hover);
+    transform: scale(1.08);
+}
+
+.botao-tema:active {
+    transform: scale(0.95);
 }
 
 .botao-tema:focus-visible {
     outline: 2px solid var(--cor-sobre-destaque);
-    outline-offset: 4px;
+    outline-offset: 3px;
+}
+
+.icone-tema {
+    grid-area: 1 / 1;
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.5s cubic-bezier(0.6, 0, 0.2, 1), opacity 0.3s ease;
+}
+
+/* tema escuro: o sol está visível e a lua fica girada pra fora */
+.icone-lua {
+    fill: currentColor;
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.5);
+}
+
+:root[data-tema="claro"] .icone-sol {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.5);
+}
+
+:root[data-tema="claro"] .icone-lua {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .icone-tema,
+    .botao-tema {
+        transition: none;
+    }
 }
 
 .menu-direita .active {
